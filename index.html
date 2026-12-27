@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Would you stop in time?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Would you stop in time?</h1>
+    <p>You are driving at 50 km/h. Somewhere ahead, a ball will roll into the road. Brake as soon as you see it.</p>
+  </header>
+
+  <main>
+    <section class="game">
+      <canvas id="road" role="img" aria-label="A car on a road, seen from the side"></canvas>
+      <button id="pedal" type="button">Start driving</button>
+      <p id="message" role="status">Tap the button, tap the road or press Space to brake.</p>
+
+      <dl id="result" hidden>
+        <div class="reacting">
+          <dt>Before you braked</dt>
+          <dd id="reactDistance"></dd>
+        </div>
+        <div class="braking">
+          <dt>While braking</dt>
+          <dd id="brakeDistance"></dd>
+        </div>
+        <div>
+          <dt>Your reaction time</dt>
+          <dd id="reactTime"></dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <script src="drive.js"></script>
+</body>
+</html>
