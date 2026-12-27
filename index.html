@@ -15,8 +15,8 @@
   <main>
     <section class="game">
       <canvas id="road" role="img" aria-label="A car on a road, seen from the side"></canvas>
-      <button id="pedal" type="button">Start driving</button>
-      <p id="message" role="status">Tap the button, tap the road or press Space to brake.</p>
+      <button id="pedal" class="pedal" type="button">Start driving</button>
+      <p id="message" class="message" role="status">Tap the button, tap the road or press Space to brake.</p>
 
       <dl id="result" hidden>
         <div class="reacting">
@@ -33,13 +33,62 @@
         </div>
       </dl>
     </section>
+
+    <h2>What if you go faster?</h2>
+    <p>Put your flag where you think the car will stop. Then drive, and brake when the light turns red.</p>
+    <section class="game">
+      <fieldset>
+        <legend>Speed</legend>
+        <div class="speeds">
+          <label><input type="radio" name="speed" value="30" checked><span>30 km/h</span></label>
+          <label><input type="radio" name="speed" value="60"><span>60 km/h</span></label>
+          <label><input type="radio" name="speed" value="90"><span>90 km/h</span></label>
+        </div>
+      </fieldset>
+      <label class="guess" for="guess">Your guess: the car stops after <output id="guessValue" for="guess">20 m</output></label>
+      <input id="guess" type="range" min="0" max="100" value="20">
+      <canvas id="track" role="img" aria-label="A car on a road with a traffic light"></canvas>
+      <button id="speedPedal" class="pedal" type="button">Start driving</button>
+      <p id="speedMessage" class="message" role="status"></p>
+
+      <h3>How far you went</h3>
+      <ul class="drives">
+        <li id="drive30">
+          <strong>30 km/h</strong>
+          <span class="total">Not driven yet</span>
+          <div class="bar">
+            <span class="reactBar"></span><span class="brakeBar"></span>
+            <span class="flag" hidden></span>
+          </div>
+        </li>
+        <li id="drive60">
+          <strong>60 km/h</strong>
+          <span class="total">Not driven yet</span>
+          <div class="bar">
+            <span class="reactBar"></span><span class="brakeBar"></span>
+            <span class="flag" hidden></span>
+          </div>
+        </li>
+        <li id="drive90">
+          <strong>90 km/h</strong>
+          <span class="total">Not driven yet</span>
+          <div class="bar">
+            <span class="reactBar"></span><span class="brakeBar"></span>
+            <span class="flag" hidden></span>
+          </div>
+        </li>
+      </ul>
+      <p class="key"><span><i class="reactKey"></i> Before you braked</span> <span><i class="brakeKey"></i> While braking</span> <span><i class="flagKey"></i> Your guess</span></p>
+      <p id="speedSummary" role="status"></p>
+    </section>
   </main>
 
   <footer>
-    <p>The car brakes like a typical car in the <a href="https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158">UK Highway Code</a>.</p>
+    <p>The cars brake like a typical car in the <a href="https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158">UK Highway Code</a>.</p>
   </footer>
 
   <script src="road.js?v=2"></script>
   <script src="drive.js?v=2"></script>
+  <script src="speeds.js?v=2"></script>
 </body>
 </html>

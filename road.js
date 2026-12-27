@@ -178,7 +178,7 @@ function drawTree(pen, x, ground, metre) {
   pen.fill();
 }
 
-function drawRoad(pen, { width, height, metre, roadTop }, scrolled) {
+function drawRoad(pen, { width, height, metre, roadTop }, scrolled, showLines = true) {
   pen.fillStyle = "#a5d8ff";
   pen.fillRect(0, 0, width, roadTop);
   pen.fillStyle = "#8ce99a";
@@ -190,6 +190,7 @@ function drawRoad(pen, { width, height, metre, roadTop }, scrolled) {
 
   pen.fillStyle = "#495057";
   pen.fillRect(0, roadTop, width, height - roadTop);
+  if (!showLines) return;
   pen.fillStyle = "#fff";
   for (let x = -(scrolled % 4); x < VIEW_WIDTH; x += 4) {
     pen.fillRect(x * metre, height * 0.93, metre * 2, 4);

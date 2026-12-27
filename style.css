@@ -72,9 +72,157 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-#message {
+.message {
   min-height: 3em;
   margin: 12px 4px 0;
+}
+
+h2 {
+  margin: 56px 0 0;
+  font-size: clamp(28px, 6vw, 40px);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+h2 + p {
+  max-width: 34em;
+  margin: 8px 0 20px;
+}
+
+h3 {
+  margin: 20px 4px 8px;
+  font-size: 20px;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend,
+.guess {
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+.speeds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+
+.speeds input {
+  position: absolute;
+  opacity: 0;
+}
+
+.speeds span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 3px solid #1d2327;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.speeds input:checked + span {
+  background: #1d2327;
+  color: #fff;
+}
+
+.speeds input:focus-visible + span,
+input[type="range"]:focus-visible {
+  outline: 4px solid #1971c2;
+  outline-offset: 3px;
+}
+
+.guess {
+  display: block;
+}
+
+input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0 0 8px;
+  accent-color: #1d2327;
+}
+
+.drives {
+  margin: 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.drives li {
+  margin-bottom: 14px;
+}
+
+.total {
+  float: right;
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  height: 24px;
+  margin-top: 4px;
+  background: #e9ecef;
+}
+
+.reactBar,
+.reactKey {
+  background: #f76707;
+}
+
+.brakeBar,
+.brakeKey {
+  background: #1c7ed6;
+}
+
+.flag {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 4px;
+  margin-left: -2px;
+  background: #1d2327;
+}
+
+.key {
+  margin: 0 4px;
+  font-size: 15px;
+}
+
+.key span {
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+.key i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}
+
+.key .flagKey {
+  width: 4px;
+  background: #1d2327;
+}
+
+#speedSummary {
+  margin: 12px 4px 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#speedSummary:empty {
+  display: none;
 }
 
 dl {

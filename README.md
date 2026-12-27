@@ -4,13 +4,19 @@ You are driving at 50 km/h and a ball rolls into the road. How far does the car 
 
 **[Play it here](https://anmolgupta-24.github.io/braking-explorable/)**
 
-## How to play
+## Part 1: Brake for the ball
 
 1. Press **Start driving**.
 2. Wait for the ball.
 3. Tap the button, tap the road or press Space to brake.
 
 The orange bar shows how far the car went before you braked. The blue bar shows how far it went while braking.
+
+## Part 2: Go faster
+
+1. Move the slider to guess where the car will stop.
+2. Drive at 30, 60 and 90 km/h, and brake when the light turns red.
+3. Compare the three stops with your guesses.
 
 ## How it works
 
@@ -25,4 +31,6 @@ Open `index.html` in a browser. There is nothing to install.
 
 - `index.html`: the page
 - `style.css`: the look
-- `drive.js`: the car, the ball and the braking
+- `road.js`: the driving, the braking and the road, shared by both parts
+- `drive.js`: part 1, the ball
+- `speeds.js`: part 2, the three speeds
