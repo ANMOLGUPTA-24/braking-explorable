@@ -2,6 +2,8 @@
 
 You are driving at 50 km/h and a ball rolls into the road. How far does the car go before it stops?
 
+**[Play it here](https://anmolgupta-24.github.io/braking-explorable/)**
+
 ## How to play
 
 1. Press **Start driving**.
