@@ -1,5 +1,4 @@
 const SPEEDS = [30, 60, 90];
-const TRACK_CAR_FRONT = 14;
 const CHART_LENGTH = 100;
 
 const speedPedal = document.getElementById("speedPedal");
@@ -43,8 +42,7 @@ function showDrives() {
     const drive = drives[speed];
     if (!drive) continue;
     const row = document.getElementById("drive" + speed);
-    row.querySelector(".reactBar").style.width = (drive.reacting / longest) * 100 + "%";
-    row.querySelector(".brakeBar").style.width = ((drive.total - drive.reacting) / longest) * 100 + "%";
+    showBars(row, drive, longest);
     const flag = row.querySelector(".flag");
     flag.style.left = (drive.guess / longest) * 100 + "%";
     flag.hidden = false;
@@ -55,36 +53,6 @@ function showDrives() {
     const times = drives[90].total / drives[30].total;
     document.getElementById("speedSummary").textContent =
       `90 km/h is only 3 times faster than 30 km/h. But your car needed ${times.toFixed(1)} times the distance to stop.`;
-  }
-}
-
-function drawLight(pen, { width, height }, run) {
-  const size = height * 0.075;
-  const x = width / 2;
-  const red = run.signalAt !== null;
-  pen.fillStyle = "#1d2327";
-  pen.beginPath();
-  pen.roundRect(x - size * 1.5, 8, size * 3, size * 5, size * 0.6);
-  pen.fill();
-  pen.fillStyle = red ? "#ff3b30" : "#5c2b2b";
-  pen.beginPath();
-  pen.arc(x, 8 + size * 1.4, size, 0, Math.PI * 2);
-  pen.fill();
-  pen.fillStyle = red || run.state === "ready" ? "#23432b" : "#40c057";
-  pen.beginPath();
-  pen.arc(x, 8 + size * 3.6, size, 0, Math.PI * 2);
-  pen.fill();
-}
-
-function drawMetres(pen, { width, metre, ground }, start) {
-  pen.fillStyle = "#fff";
-  pen.font = "700 13px system-ui, sans-serif";
-  pen.textAlign = "center";
-  for (let distance = 0; distance <= 200; distance += 10) {
-    const x = start + distance * metre;
-    if (x < -20 || x > width + 20) continue;
-    pen.fillRect(x - 1, ground, 2, 18);
-    pen.fillText(distance + " m", x, ground + 32);
   }
 }
 
@@ -135,15 +103,8 @@ const speedDrive = makeDrive({
     if (nextSpeed !== null) speedPedal.textContent = `Next: ${nextSpeed} km/h`;
   },
   draw(pen, view, run) {
-    drawRoad(pen, view, run.scrolled + run.travelled, run.signalAt === null);
-    if (run.signalAt !== null) {
-      const start = (TRACK_CAR_FRONT - run.travelled) * view.metre;
-      drawMetres(pen, view, start);
-      drawTrail(pen, start, view, run);
-      drawFlag(pen, start + Number(guessSlider.value) * view.metre, view);
-    }
-    drawLight(pen, view, run);
-    drawCar(pen, TRACK_CAR_FRONT * view.metre, view, run.reaction !== null);
+    const start = drawLightTrack(pen, view, run);
+    if (run.signalAt !== null) drawFlag(pen, start + Number(guessSlider.value) * view.metre, view);
   },
 });
 

@@ -3,6 +3,7 @@ const FASTEST_REACTION = 0.1;
 const LONGEST_WAIT = 3;
 const VIEW_WIDTH = 32;
 const CAR_LENGTH = 4.2;
+const TRACK_CAR_FRONT = 14;
 
 let activeDrive = null;
 
@@ -30,7 +31,11 @@ function speedAtObstacle(distance, speed, reaction) {
   return Math.sqrt(Math.max(0, speed ** 2 - 2 * BRAKING * brakingRoom));
 }
 
-function makeDrive({ canvas, pedal, message, getSpeed, obstacle = Infinity, early, canStart, onStart, onFinish, draw }) {
+function randomDelay() {
+  return 1.5 + Math.random() * 3;
+}
+
+function makeDrive({ canvas, pedal, message, getSpeed, getDelay = randomDelay, obstacle = Infinity, early, canStart, onStart, onFinish, draw }) {
   const pen = canvas.getContext("2d");
   const run = {
     state: "ready",
@@ -61,7 +66,7 @@ function makeDrive({ canvas, pedal, message, getSpeed, obstacle = Infinity, earl
       state: "driving",
       speed: toMetresPerSecond(getSpeed()),
       startedAt: now,
-      delay: 1.5 + Math.random() * 3,
+      delay: getDelay(),
     });
     activeDrive = drive;
     pedal.textContent = "BRAKE";
@@ -232,4 +237,51 @@ function drawTrail(pen, start, { ground, metre }, run) {
   pen.fillRect(start, ground + 6, reacted * metre, 12);
   pen.fillStyle = "#1c7ed6";
   pen.fillRect(start + reacted * metre, ground + 6, (run.travelled - reacted) * metre, 12);
+}
+
+function drawLight(pen, { width, height }, run) {
+  const size = height * 0.075;
+  const x = width / 2;
+  const red = run.signalAt !== null;
+  pen.fillStyle = "#1d2327";
+  pen.beginPath();
+  pen.roundRect(x - size * 1.5, 8, size * 3, size * 5, size * 0.6);
+  pen.fill();
+  pen.fillStyle = red ? "#ff3b30" : "#5c2b2b";
+  pen.beginPath();
+  pen.arc(x, 8 + size * 1.4, size, 0, Math.PI * 2);
+  pen.fill();
+  pen.fillStyle = red || run.state === "ready" ? "#23432b" : "#40c057";
+  pen.beginPath();
+  pen.arc(x, 8 + size * 3.6, size, 0, Math.PI * 2);
+  pen.fill();
+}
+
+function drawMetres(pen, { width, metre, ground }, start) {
+  pen.fillStyle = "#fff";
+  pen.font = "700 13px system-ui, sans-serif";
+  pen.textAlign = "center";
+  for (let distance = 0; distance <= 200; distance += 10) {
+    const x = start + distance * metre;
+    if (x < -20 || x > width + 20) continue;
+    pen.fillRect(x - 1, ground, 2, 18);
+    pen.fillText(distance + " m", x, ground + 32);
+  }
+}
+
+function drawLightTrack(pen, view, run) {
+  const start = (TRACK_CAR_FRONT - run.travelled) * view.metre;
+  drawRoad(pen, view, run.scrolled + run.travelled, run.signalAt === null);
+  if (run.signalAt !== null) {
+    drawMetres(pen, view, start);
+    drawTrail(pen, start, view, run);
+  }
+  drawLight(pen, view, run);
+  drawCar(pen, TRACK_CAR_FRONT * view.metre, view, run.reaction !== null);
+  return start;
+}
+
+function showBars(row, drive, longest) {
+  row.querySelector(".reactBar").style.width = (drive.reacting / longest) * 100 + "%";
+  row.querySelector(".brakeBar").style.width = ((drive.total - drive.reacting) / longest) * 100 + "%";
 }
