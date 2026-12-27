@@ -79,7 +79,44 @@
         </li>
       </ul>
       <p class="key"><span><i class="reactKey"></i> Before you braked</span> <span><i class="brakeKey"></i> While braking</span> <span><i class="flagKey"></i> Your guess</span></p>
-      <p id="speedSummary" role="status"></p>
+      <p id="speedSummary" class="summary" role="status"></p>
+    </section>
+
+    <h2>What if your phone buzzes?</h2>
+    <p>Drive once with your phone off. Then drive again while a friend texts you.</p>
+    <section class="game">
+      <canvas id="textRoad" role="img" aria-label="A car on a road with a traffic light"></canvas>
+      <div id="phone">
+        <p id="phoneText" aria-live="polite"></p>
+        <div class="replies">
+          <button class="reply" type="button"></button>
+          <button class="reply" type="button"></button>
+          <button class="reply" type="button"></button>
+        </div>
+      </div>
+      <button id="textPedal" class="pedal" type="button">Start driving</button>
+      <p id="textMessage" class="message" role="status"></p>
+
+      <h3>How fast you braked at 50 km/h</h3>
+      <ul class="drives">
+        <li id="driveNoPhone">
+          <strong>Phone off</strong>
+          <span class="total">Not driven yet</span>
+          <div class="bar">
+            <span class="reactBar"></span><span class="brakeBar"></span>
+          </div>
+        </li>
+        <li id="drivePhone">
+          <strong>Texting</strong>
+          <span class="total">Not driven yet</span>
+          <div class="bar">
+            <span class="reactBar"></span><span class="brakeBar"></span>
+          </div>
+        </li>
+      </ul>
+      <p class="key"><span><i class="reactKey"></i> Before you braked</span> <span><i class="brakeKey"></i> While braking</span></p>
+      <p id="textSummary" class="summary" role="status"></p>
+      <p id="realDrivers" hidden>In this game you know a red light is coming. Real drivers don't, so they often need <a href="https://visualexpert.com/Resources/reactiontime.html">about 1.25 seconds</a> even without a phone.</p>
     </section>
   </main>
 
@@ -90,5 +127,6 @@
   <script src="road.js?v=3"></script>
   <script src="drive.js?v=3"></script>
   <script src="speeds.js?v=3"></script>
+  <script src="texting.js?v=3"></script>
 </body>
 </html>

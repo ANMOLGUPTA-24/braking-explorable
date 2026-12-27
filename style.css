@@ -46,7 +46,7 @@ canvas {
   cursor: pointer;
 }
 
-button {
+.pedal {
   display: block;
   width: 100%;
   min-height: 72px;
@@ -63,7 +63,7 @@ button {
   cursor: pointer;
 }
 
-button.brake {
+.pedal.brake {
   background: #c92a2a;
 }
 
@@ -215,14 +215,63 @@ input[type="range"] {
   background: #1d2327;
 }
 
-#speedSummary {
+.summary {
   margin: 12px 4px 4px;
   font-size: 20px;
   font-weight: 700;
 }
 
-#speedSummary:empty {
+.summary:empty {
   display: none;
+}
+
+#phone {
+  margin-top: 12px;
+  padding: 12px;
+  background: #343a40;
+  border-radius: 16px;
+  color: #ced4da;
+}
+
+#phone.on {
+  background: #d3f9d8;
+  color: #1d2327;
+}
+
+#phoneText {
+  display: flex;
+  align-items: center;
+  min-height: 3em;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.replies {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.reply {
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 10px;
+  background: #2b8a3e;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.reply:disabled {
+  visibility: hidden;
+}
+
+#realDrivers {
+  margin: 12px 4px 4px;
 }
 
 dl {
