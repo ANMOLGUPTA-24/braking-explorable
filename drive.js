@@ -1,6 +1,6 @@
 const SPEED = 50 / 3.6;
-const BRAKING = 7;
-const BALL_DISTANCE = 22;
+const BRAKING = 6.5;
+const BALL_DISTANCE = 24;
 const FASTEST_REACTION = 0.1;
 
 const VIEW_WIDTH = 32;
